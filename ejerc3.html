@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio 3 - Descuento camisetas</title>
+  <link rel="stylesheet" href="10 ejercisios js.css">
+  <style>
+    body {
+      background: linear-gradient(to right, #800080, #87CEEB, #00FF7F);
+      background-size: 300% 100%;
+      animation: bgShift 12s ease infinite;
+    }
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .card-panel {
+      background: linear-gradient(180deg, rgba(0, 255, 127, 0.2), rgba(0, 255, 127, 0.1));
+      border: 1px solid #00FF7F;
+      box-shadow: 0 8px 20px rgba(0, 255, 127, 0.2);
+    }
+    .result {
+      background: linear-gradient(180deg, rgba(0, 255, 127, 0.15), rgba(0, 255, 127, 0.05));
+      border: 1px solid rgba(0, 255, 127, 0.2);
+    }
+    .message.info {
+      background: rgba(0, 255, 127, 0.1);
+      border: 1px solid rgba(0, 255, 127, 0.15);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <main class="grid-container">
+    <a href="10 ejercisios js.html" class="card" style="width:120px;margin-bottom:14px;">← Volver</a>
+
+    <section class="card-panel exercise-wrap">
+      <h2>Ejercicio 3 — Total a pagar (descuento)</h2>
+      <p class="message info">Introduce número de camisetas (entero >0) y precio unitario (>0). ≥12 → 20% descuento; menos → 10%. Valida hasta correcto.</p>
+
+      <div>
+        <button id="runBtn" class="btn btn-primary">Ejecutar</button>
+        <button id="clearBtn" class="btn btn-secondary">Borrar</button>
+      </div>
+
+      <h3>Resultado</h3>
+      <div id="result" class="result">Aquí aparecerá el desglose del total.</div>
+    </section>
+  </main>
+
+  <script src="ejerc3 sent control.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ejercicio 1 - Mayor que 100</title>
+  <link rel="stylesheet" href="10 ejercisios.css" />
+  <style>
+     body {
+      background: linear-gradient(to right, #800080, #87CEEB, #00FF7F);
+      background-size: 300% 100%;
+      animation: bgShift 12s ease infinite;
+    }
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+    .card-panel {
+      background: linear-gradient(180deg, rgba(255, 255, 0, 0.2), rgba(255, 255, 0, 0.1));
+      border: 1px solid #FFFF00;
+      box-shadow: 0 8px 20px rgba(255, 255, 0, 0.2);
+    }
+    .result {
+      background: linear-gradient(180deg, rgba(255, 255, 0, 0.15), rgba(255, 255, 0, 0.05));
+      border: 1px solid rgba(255, 255, 0, 0.2);
+    }
+    .message.info {
+      background: rgba(255, 255, 0, 0.1);
+      border: 1px solid rgba(255, 255, 0, 0.15);
+      color: #000000;
+    }
+  </style>
+</head>
+<body>
+  <main class="grid-container">
+    <a href="10 ejercisios.html" class="card" style="width:120px;margin-bottom:14px;">← Volver</a>
+
+    <section class="card-panel exercise-wrap">
+      <h2>Ejercicio 1 — ¿Mayor que 100?</h2>
+      <p class="message info">Introduce un número. El programa pedirá el dato hasta que introduzcas un número válido.</p>
+
+      <div>
+        <button id="runBtn" class="btn btn-primary">Ejecutar</button>
+        <button id="clearBtn" class="btn btn-secondary">Borrar</button>
+      </div>
+
+      <h3>Resultado</h3>
+      <div id="result" class="result">Aquí aparecerá el resultado.</div>
+    </section>
+  </main>
+
+  <script src="ejerc1 sent control.js"></script>
+</body>
+</html>

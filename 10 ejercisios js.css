@@ -1,0 +1,219 @@
+:root {
+  --purple: #6f0c0c; 
+  --sky: #30eeae;
+  --green: #0a2cd9; 
+  --accent: #eeda26;
+  --glass: rgba(255, 0, 144, 0.877);
+  --glass-purple: rgba(255, 13, 13, 0.919); 
+  --glass-sky: rgba(155, 15, 242, 0.979);
+  --glass-green: rgba(26, 251, 26, 0.995); 
+}
+* {
+  box-sizing: border-box;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 24px;
+  position: relative; /* Necesario para posicionamiento absoluto de los hijos */
+  overflow: hidden; /* Evita que los elementos salgan del contenedor */
+}
+
+body {
+  background: linear-gradient(to right, var(--purple), var(--sky), var(--green));
+  background-size: 300% 100%;
+  animation: bgShift 12s ease infinite;
+  color: #05303a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background animation */
+@keyframes bgShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Header Section */
+.site-header {
+  text-align: center;
+  margin-bottom: 18px;
+  padding: 18px;
+  background: linear-gradient(90deg, var(--glass-purple), rgba(128, 0, 128, 0.05));
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(128, 0, 128, 0.1);
+  position: relative;
+  z-index: 20;
+}
+
+.site-header h1 {
+  margin: 6px 0;
+  font-size: 1.6rem;
+  color: #012b3a;
+}
+
+.site-header .sub {
+  margin: 0;
+  color: #021826;
+  opacity: 0.9;
+}
+
+/* Card Blocks (Posicionamiento absoluto y animación flotante) */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  padding: 20px;
+  min-height: 110px;
+  width: 200px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--glass-sky), rgba(135, 206, 235, 0.05));
+  color: #042f3a;
+  box-shadow: 0 8px 20px rgba(4, 18, 31, 0.12);
+  border: 1px solid rgba(135, 206, 235, 0.1);
+  position: absolute;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: move; /* Indica que se podría arrastrar */
+  z-index: 10;
+  /* Animación flotante como alternativa */
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Posiciones iniciales aleatorias */
+.card:nth-child(1) { top: 20%; left: 10%; }
+.card:nth-child(2) { top: 40%; left: 30%; }
+.card:nth-child(3) { top: 60%; left: 50%; }
+.card:nth-child(4) { top: 30%; left: 70%; }
+.card:nth-child(5) { top: 50%; left: 20%; }
+.card:nth-child(6) { top: 70%; left: 40%; }
+.card:nth-child(7) { top: 10%; left: 60%; }
+.card:nth-child(8) { top: 80%; left: 10%; }
+.card:nth-child(9) { top: 20%; left: 80%; }
+.card:nth-child(10) { top: 90%; left: 30%; }
+
+/* Animación de flotación */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.16);
+}
+
+.card small {
+  opacity: 0.85;
+  font-size: 0.86rem;
+}
+
+/* Panel and Result Blocks */
+.card-panel {
+  border-radius: 12px;
+  padding: 18px;
+  background: linear-gradient(180deg, var(--glass-green), rgba(0, 255, 127, 0.05));
+  border: 1px solid rgba(0, 255, 127, 0.1);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10);
+}
+
+.result {
+  white-space: pre-wrap;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--glass-green), rgba(0, 255, 127, 0.03));
+  border: 1px solid rgba(0, 255, 127, 0.08);
+  min-height: 80px;
+}
+
+/* Common Controls and UI Elements */
+.label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  outline: none;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(90deg, var(--glass), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.12s ease, background 0.12s;
+  font-weight: 700;
+  color: #021826;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, var(--glass-purple), rgba(128, 0, 128, 0.05));
+  color: #021826;
+}
+
+.btn-secondary {
+  margin-left: 10px;
+  background: var(--glass-green);
+  color: #021826;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.message {
+  padding: 10px;
+  border-radius: 8px;
+  margin: 8px 0 12px;
+  font-weight: 600;
+}
+
+.message.error {
+  background: rgba(255, 100, 100, 0.12);
+  color: #6b0a0a;
+  border: 1px solid rgba(255, 100, 100, 0.12);
+}
+
+.message.info {
+  background: var(--glass-sky);
+  color: #03262b;
+  border: 1px solid rgba(135, 206, 235, 0.08);
+}
+
+/* Responsive Design */
+@media (max-width: 880px) {
+  .card {
+    position: static;
+    margin: 10px;
+    animation: none; /* Desactiva animación en pantallas pequeñas */
+  }
+}
+
+/* Estilos para el botón volver (mantenido en estructura, solo ajustado a la derecha con margin-left) */
+.volver-btn {
+  background: #6c757d;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 14px;
+  width: 120px;
+  margin-left: 20px; /* Ajuste para mover un poco más a la derecha */
+}
